@@ -1,0 +1,19 @@
+[package]
+name = "rustls-mitm"
+version = "0.1.0"
+edition = "2024"
+description = "SNI-based certificate resolver for rustls that generates per-host TLS certificates on the fly, enabling man-in-the-middle TLS interception"
+license = "MIT"
+repository = "https://github.com/reu/rustls-mitm"
+keywords = ["tls", "mitm", "rustls", "proxy", "certificate"]
+categories = ["cryptography", "network-programming"]
+
+[dependencies]
+rcgen = { version = "0.13", features = ["x509-parser"] }
+rustls = { version = "0.23", default-features = false, features = ["std", "tls12"] }
+lru = "0.16.3"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+rustls-pemfile = "2"
